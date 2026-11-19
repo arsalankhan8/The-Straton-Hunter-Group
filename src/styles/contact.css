@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Contact — one dark section: the invitation on the left, the form on the right.
+   ========================================================================== */
+
+.ct-page :where(h1, h2, h3, p, dl, dd) { margin: 0; }
+
+.ct-hero { position: relative; min-height: 100svh; background: radial-gradient(ellipse 55% 70% at 75% 50%, #16264a 0%, transparent 70%), var(--color-navy-950); color: white; padding: calc(var(--spacing-header) + var(--spacing-utility) + clamp(2rem, 6vh, 4rem)) 0 clamp(3.5rem, 8vh, 6rem); }
+.ct-grid-lines { position: absolute; inset: 0 var(--spacing-gutter); display: grid; grid-template-columns: repeat(6, 1fr); pointer-events: none; }
+.ct-grid-lines > span { border-left: 1px solid #ffffff0a; }
+.ct-shell { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+
+/* Invitation */
+.ct-copy { padding-top: clamp(0rem, 2vw, 1.5rem); }
+.ct-eyebrow { font-size: .74rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--color-lime-400); }
+.ct-title { margin-top: clamp(1rem, 3vh, 1.5rem) !important; font-family: var(--font-display); font-weight: 500; font-size: var(--hero-title-size); line-height: .98; letter-spacing: -.05em; }
+.ct-title span { display: block; }
+.ct-mantra { display: flex; align-items: center; gap: .75rem; margin-top: clamp(1.25rem, 3vh, 1.75rem) !important; font-size: 1.05rem; font-weight: 500; color: #eef2f6; }
+.ct-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-lime-400); box-shadow: 0 0 0 4px #a4ec4b2e; }
+.ct-body { max-width: 48ch; margin-top: 1.1rem !important; font-size: 1.02rem; line-height: 1.7; color: #c3ccdb; }
+.ct-prompt { margin-top: 1.4rem !important; font-weight: 500; color: white; }
+.ct-details { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2.5rem; margin-top: clamp(2rem, 5vh, 3rem) !important; padding-top: 1.5rem; border-top: 1px solid #ffffff24; }
+.ct-details dt { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #93a3ba; margin-bottom: .5rem; }
+.ct-details dd { font-size: .95rem; color: #eef2f6; }
+.ct-book { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--color-lime-400); }
+.ct-book:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+/* Form card */
+.ct-card { background: white; color: var(--color-ink-2); padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: 2px; box-shadow: 0 30px 60px -30px #00000099; }
+.ct-card h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); letter-spacing: -.03em; color: var(--color-navy-800); }
+.ct-card-intro { margin-top: .6rem !important; font-size: .95rem; line-height: 1.6; }
+
+.ct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; margin-top: 1.75rem; }
+.ct-field { grid-column: 1 / -1; display: grid; gap: .45rem; }
+.ct-field.is-half { grid-column: auto; }
+.ct-field label { font-size: .82rem; font-weight: 600; color: var(--color-navy-800); }
+.ct-field label span { color: var(--color-green-700); }
+.ct-field input, .ct-field textarea { width: 100%; padding: .85rem 1rem; font: inherit; font-size: 1rem; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line-strong); border-radius: 2px; transition: border-color .25s, background .25s, box-shadow .25s; }
+.ct-field textarea { resize: vertical; min-height: 8rem; }
+.ct-field input::placeholder, .ct-field textarea::placeholder { color: #9aa3b3; }
+.ct-field input:hover, .ct-field textarea:hover { border-color: #aeb7c4; }
+.ct-field input:focus, .ct-field textarea:focus { outline: none; background: white; border-color: var(--color-green-600); box-shadow: 0 0 0 3px #5f8a2b2e; }
+.ct-field.has-error input, .ct-field.has-error textarea { border-color: var(--color-signal-600); background: #fff8f8; }
+.ct-error { font-size: .8rem; color: var(--color-signal-600); }
+
+.ct-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
+.ct-submit { display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .9rem 1.75rem; border-radius: 2px; background: var(--color-green-600); color: white; font-weight: 600; cursor: pointer; transition: background .3s; }
+.ct-submit:hover { background: var(--color-green-700); }
+.ct-submit:disabled { opacity: .7; cursor: progress; }
+.ct-required { font-size: .78rem; color: var(--color-ink-3); }
+.ct-notice { grid-column: 1 / -1; padding: .9rem 1rem; font-size: .88rem; line-height: 1.55; color: var(--color-navy-800); background: var(--color-mist); border-left: 3px solid var(--color-leaf-500); }
+.ct-notice a, .ct-link { color: var(--color-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+
+.ct-done { display: grid; justify-items: start; gap: .75rem; margin-top: 1.75rem; }
+.ct-done-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-green-100); color: var(--color-green-700); }
+.ct-done h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; color: var(--color-navy-800); }
+
+@media (max-width: 63.99rem) {
+  .ct-hero { min-height: 0; }
+  .ct-shell { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 39.99rem) {
+  .ct-form { grid-template-columns: minmax(0, 1fr); }
+  .ct-field.is-half { grid-column: 1 / -1; }
+  .ct-details { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .ct-submit { width: 100%; justify-content: center; }
+}
