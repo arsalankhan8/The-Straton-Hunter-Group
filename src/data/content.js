@@ -215,37 +215,40 @@ export const leaders = [
 /* ---------- Experts ---------- */
 export const experts = [
   {
-    name: 'Anna Mancini',
-    role: 'Director of Sales & Business Development',
-    bio: '20+ years of senior sales and operations leadership across fitness and financial services. A former business owner who has led franchise territory expansion across Canada — she leads with transparency and heart.',
-    image: img('people/anna-mancini'),
-    alt: 'Portrait of Anna Mancini',
+    id: 'robert-carter',
+    name: 'Robert Carter',
+    role: 'CEO',
+    bio: 'Robert Carter has spent two decades at the intersection of growth strategy, consumer intelligence, and enterprise value creation — working alongside North America’s leading restaurant, retail, franchise, FoodTech, and consumer brands.',
+    image: img('people/robert-carter'),
+    alt: 'Portrait of Robert Carter',
   },
   {
-    name: 'Robert Mauro',
-    role: 'Director of Manufacturing Services',
-    bio: '25+ years as a senior operating and finance executive across food & beverage manufacturing, packaging and consumer products. A CPA, CMA who helps mid-sized manufacturers grow profitably.',
-    image: img('people/robert-mauro'),
-    alt: 'Portrait of Robert Mauro',
+    id: 'rob-carmichael',
+    name: 'Rob Carmichael',
+    role: 'Managing Partner',
+    bio: 'Rob Carmichael is an operator first. With 30+ years scaling multi-unit restaurant and retail brands across Canada, he has sat in the seat you’re in — managing P&L, driving unit-level performance, and building scalable systems.',
+    image: img('people/rob-carmichael'),
+    alt: 'Portrait of Rob Carmichael',
   },
   {
-    name: 'Rama Krishna',
-    role: 'Client Relations Manager',
-    bio: '20+ years across multi-unit restaurants, hotels, airport hospitality and retail, with a hands-on, people-first focus on operational excellence and measurable results.',
-    image: img('people/rama-krishna'),
-    alt: 'Portrait of Rama Krishna Shikaram',
+    id: 'jennifer-hennings',
+    name: 'Jennifer Hennings',
+    role: 'Managing Partner',
+    bio: 'Jennifer Hennings brings a rare combination of frontline mastery and enterprise-level operational leadership. With nearly 20 years inside Canada’s most recognized hospitality and franchise brands — including Recipe Unlimited, Cara Operations, and Sir Corp — she has led from the kitchen to the boardroom.',
+    image: img('people/jennifer-hennings'),
+    alt: 'Portrait of Jennifer Hennings',
   },
 ];
 
 export const team = {
   faces: [
-    { name: 'Jennifer Hennings, Managing Partner', image: img('people/jennifer-hennings') },
     { name: 'Tim Crowe, Director Client Success', image: img('people/tim-crowe') },
     { name: 'Jen Lacey, Director Franchising and Development', image: img('people/jen-lacey') },
     { name: 'Stephanie Roche, Director Learning and Development', image: img('people/stephanie-roche') },
     { name: 'Nichole Pinnegar, Chief of Staff', image: img('people/nichole-pinnegar') },
+    { name: 'Scott Ackerl, Director Data Analytics & AI', image: img('people/scott-ackerl') },
   ],
-  text: "Jennifer Hennings, Tim Crowe, Jen Lacey, Stephanie Roche, Nichole Pinnegar, Scott Ackerl and more — operators from Recipe Unlimited, The Keg, St. Louis Bar & Grill and Topper's Pizza.",
+  text: "Tim Crowe, Jen Lacey, Stephanie Roche, Nichole Pinnegar, Scott Ackerl and more — operators from Recipe Unlimited, The Keg, St. Louis Bar & Grill and Topper's Pizza.",
 };
 
 /* ---------- Insights ---------- */

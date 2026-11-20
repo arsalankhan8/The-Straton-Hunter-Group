@@ -1,14 +1,14 @@
 import { cn } from '../../lib/cn';
 
 const tones = {
-  green: 'text-green-600 before:bg-leaf-500',
-  light: 'text-white/80 before:bg-lime-400',
-  lime: 'text-lime-400 before:bg-lime-400',
+  green: 'text-green-600',
+  light: 'text-white/80',
+  lime: 'text-lime-400',
 };
 
 /**
- * Small uppercase kicker above section headings. The marker is a tiny
- * "leaf" — a square with one curved corner, taken from the logo mark.
+ * Small uppercase kicker above section headings. No marker: a `before:` class
+ * here would create an empty pseudo-element that the flex gap indents the text by.
  */
 export function Eyebrow({ as: Tag = 'p', tone = 'green', className, children, ...rest }) {
   return (

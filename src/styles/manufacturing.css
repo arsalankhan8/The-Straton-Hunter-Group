@@ -303,6 +303,8 @@
   .mfg-hero-meta>span {max-width:15ch;text-align:right;font-size:.7rem;}
   .mfg-hero-composition {grid-template-columns:1fr;gap:1.8rem;min-height:0;padding-top:2rem;}
   .mfg-page .mfg-hero h1 {line-height:1;}
+  .mfg-hero h1>span {display:inline-block;margin-right:.24em;}
+  .mfg-hero h1>span:last-child {margin-right:0;}
   .mfg-page .mfg-hero-mantra {margin-top:1.2rem;font-size:.85rem;}
   .mfg-hero-visual {min-height:0;aspect-ratio:1.4;transform:none;}
   .mfg-hero-visual>img {object-position:center;}

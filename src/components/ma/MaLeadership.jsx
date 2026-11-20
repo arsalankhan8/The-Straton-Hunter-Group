@@ -12,17 +12,20 @@ export function MaLeadership() {
     <section id="ma-leadership" className="ma-leadership surface-dark" aria-labelledby="ma-leadership-title">
       <div className="ma-leadership-columns" aria-hidden="true" />
       <Container>
-        <div ref={ref} className={'ma-leadership-head' + (inView ? ' is-in' : '')}>
+        <div ref={ref} className={'ma-chapter-head ma-leadership-head' + (inView ? ' is-in' : '')}>
           <span className="ma-chapter-num" aria-hidden="true">
             05
           </span>
-          <h2 id="ma-leadership-title" className="ma-display">
-            {maLeadership.title.map((line, i) => (
-              <span key={line} className="ma-mask-line" style={{ '--i': i }}>
-                <span>{line}</span>
-              </span>
-            ))}
-          </h2>
+          <div>
+            <p className="ma-kicker">{maLeadership.kicker}</p>
+            <h2 id="ma-leadership-title" className="ma-h2">
+              {maLeadership.title.map((line, i) => (
+                <span key={line} className="ma-mask-line" style={{ '--i': i }}>
+                  <span>{line}</span>
+                </span>
+              ))}
+            </h2>
+          </div>
           <div className="ma-leadership-intro">
             <p className="ma-statement">{maLeadership.intro}</p>
             <p>{maLeadership.body}</p>

@@ -23,6 +23,17 @@ export const maHero = {
     'Most M&A advisors enter the process when you’re ready to sell. StratonHunter gets involved earlier, helping you understand what your business is worth, what may be limiting that value, and what needs to happen before you go to market.',
   secondary:
     'Our transaction advisory team combines independent valuation, proprietary business diagnostics, and deep M&A experience to prepare, position, and guide your business from the first conversation through closing.',
+  /* The `secondary` sentence, broken into the two marquee ribbons under the hero. */
+  ribbons: {
+    kicker: 'How we advise',
+    primary: ['Independent Valuation', 'Proprietary Diagnostics', 'Deep M&A Experience'],
+    secondary: [
+      { label: 'Prepare', icon: 'seal' },
+      { label: 'Position', icon: 'target' },
+      { label: 'Guide', icon: 'compass' },
+      { label: 'First Conversation', to: 'Closing', icon: 'sign' },
+    ],
+  },
   cta: 'Book a Confidential Conversation',
   image: meetingImage,
   imageAlt: 'An advisory team reviewing material together around a glass boardroom table',
@@ -117,6 +128,7 @@ export const maAudiences = {
 };
 
 export const maLeadership = {
+  kicker: 'Transaction leadership',
   title: ['Leading Your', 'Transaction.'],
   intro:
     'StratonHunter combines industry knowledge with deep transaction experience across capital markets, private equity, franchise systems, and food & beverage businesses.',
