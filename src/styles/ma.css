@@ -87,7 +87,6 @@
 
 
 /* A fine line leads out of the hero into the Advantage chapter. */
-.ma-hero-lead { position: absolute; left: calc(var(--spacing-gutter) + 1px); bottom: 0; width: 1px; height: clamp(5rem, 10vw, 9rem); background: linear-gradient(180deg, var(--ma-lime), #5f8a2b00); transform: translateY(100%) scaleY(calc(.25 + var(--p) * 2.5)); transform-origin: top; z-index: 3; pointer-events: none; }
 
 @keyframes ma-grow-y { from { transform: scaleY(0); } }
 @keyframes ma-grow-x { from { transform: scaleX(0); } }
@@ -507,7 +506,6 @@ button.ma-phase-head:hover .ma-phase-title { color: var(--ma-ink); }
 @media (prefers-reduced-motion: reduce) {
   .ma-page *, .ma-page *::before, .ma-page *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .ma-hero-title, .ma-hero-media img { transform: none; opacity: 1; }
-  .ma-hero-lead { transform: translateY(100%); }
   .ma-ready .ma-reveal:not(.is-in) { opacity: 1; transform: none; }
   .ma-ready :is(.ma-leadership-head, .ma-closing-copy):not(.is-in) .ma-mask-line > span { transform: none; }
   .ma-ready .ma-flow-stage:not(.is-in) .ma-scene { --s: 1; }

@@ -52,9 +52,6 @@ export function MaHero() {
           </div>
         </div>
       </Container>
-
-      {/* Leads the eye into the next chapter */}
-      <span className="ma-hero-lead" aria-hidden="true" />
     </section>
   );
 }

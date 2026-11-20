@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useSnapSlider, snapTrackClass } from '../../hooks/useSnapSlider';
 import { experts, links, team } from '../../data/content';
 import { cn } from '../../lib/cn';
-import { ArrowLink, Container, Heading, Icon, Label, Reveal, Section, SectionHeader, Text } from '../ui';
+import { ArrowLink, Container, Heading, Icon, Label, Reveal, Section, SectionHeader, SliderControls, Text } from '../ui';
 
 /**
  * Partner cards. Portraits are small ringed circular sources (118px), so they
@@ -9,31 +9,7 @@ import { ArrowLink, Container, Heading, Icon, Label, Reveal, Section, SectionHea
  * mask) rather than a full-bleed photo.
  */
 export function Experts() {
-  const trackRef = useRef(null);
-  const [active, setActive] = useState(0);
-
-  // Offset of slide i from the first slide = the scrollLeft that snaps to it.
-  const slideOffset = (track, i) => track.children[i].offsetLeft - track.children[0].offsetLeft;
-
-  const onScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    let nearest = 0;
-    for (let i = 1; i < track.children.length; i++) {
-      if (Math.abs(slideOffset(track, i) - track.scrollLeft) < Math.abs(slideOffset(track, nearest) - track.scrollLeft)) nearest = i;
-    }
-    // Last slide can't reach its snap point when the track is scrolled to the end.
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) nearest = track.children.length - 1;
-    setActive(nearest);
-  };
-
-  const goTo = (i) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const index = Math.max(0, Math.min(i, track.children.length - 1));
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({ left: slideOffset(track, index), behavior: smooth ? 'smooth' : 'auto' });
-  };
+  const { trackRef, active, onScroll, goTo } = useSnapSlider();
 
   return (
     <Section id="experts" tone="paper" aria-labelledby="experts-title">
@@ -51,7 +27,10 @@ export function Experts() {
           id="experts-track"
           onScroll={onScroll}
           aria-label="Partners"
-          className="relative -mx-gutter flex snap-x snap-mandatory scroll-px-gutter gap-4 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-[clamp(1rem,0.5rem_+_1.5vw,2rem)] md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+          className={cn(
+            snapTrackClass,
+            'md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-[clamp(1rem,0.5rem_+_1.5vw,2rem)] md:overflow-visible md:px-0 md:pb-0',
+          )}
         >
           {experts.map((p, i) => (
             <Reveal
@@ -65,33 +44,33 @@ export function Experts() {
               className="group/expert shape-leaf-sm grid w-[84%] flex-none snap-start overflow-hidden bg-white outline-offset-4 sm:w-[60%] md:w-auto"
             >
               <div className="flex flex-col p-[clamp(1.5rem,1rem_+_1.5vw,2.5rem)] [grid-area:1/1]">
-              <div className="flex items-center gap-4">
-                <figure className="size-22 flex-none overflow-hidden rounded-full bg-mist ring-1 ring-line md:size-24">
-                  <img
-                    src={p.image}
-                    alt={p.alt}
-                    loading="lazy"
-                    className="size-full scale-108 object-cover transition-transform duration-700 ease-out-expo desk:group-hover/expert:scale-114"
-                  />
-                </figure>
-                <span aria-hidden="true" className="ml-auto self-start font-display text-sm tracking-[0.06em] text-ink-3">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <Label tone="greenDark" as="p" className="mt-7 mb-1.5">
-                {p.role}
-              </Label>
-              <Heading as="h3" size="h4">
-                {p.name}
-              </Heading>
-              {/* Touch: bio always visible. Desktop: visually hidden here (still read by screen readers) and revealed by the overlay. */}
-              <Text size="sm" className="mt-3 text-ink-2 desk:sr-only">
-                {p.bio}
-              </Text>
-              <p aria-hidden="true" className="mt-auto hidden items-center gap-2 pt-6 text-sm font-semibold text-navy-800 desk:flex">
-                Hover for details
-                <Icon name="right" />
-              </p>
+                <div className="flex items-center gap-4">
+                  <figure className="size-22 flex-none overflow-hidden rounded-full bg-mist ring-1 ring-line md:size-24">
+                    <img
+                      src={p.image}
+                      alt={p.alt}
+                      loading="lazy"
+                      className="size-full scale-108 object-cover transition-transform duration-700 ease-out-expo desk:group-hover/expert:scale-114"
+                    />
+                  </figure>
+                  <span aria-hidden="true" className="ml-auto self-start font-display text-sm tracking-[0.06em] text-ink-3">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <Label tone="greenDark" as="p" className="mt-7 mb-1.5">
+                  {p.role}
+                </Label>
+                <Heading as="h3" size="h4">
+                  {p.name}
+                </Heading>
+                {/* Touch: bio always visible. Desktop: visually hidden here (still read by screen readers) and revealed by the overlay. */}
+                <Text size="sm" className="mt-3 text-ink-2 desk:sr-only">
+                  {p.bio}
+                </Text>
+                <p aria-hidden="true" className="mt-auto hidden items-center gap-2 pt-6 text-sm font-semibold text-navy-800 desk:flex">
+                  Hover for details
+                  <Icon name="right" />
+                </p>
               </div>
 
               <div
@@ -112,38 +91,7 @@ export function Experts() {
           ))}
         </ul>
 
-        <div className="mt-6 flex items-center justify-between md:hidden">
-          <div className="flex items-center gap-2">
-            {experts.map((p, i) => (
-              <button
-                key={p.name}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Show ${p.name}`}
-                aria-current={i === active || undefined}
-                className={cn('h-1.5 rounded-full transition-all duration-500 ease-out-expo', i === active ? 'w-7 bg-navy-800' : 'w-1.5 bg-line-strong')}
-              />
-            ))}
-          </div>
-          <div className="flex gap-2">
-            {[
-              { dir: -1, label: 'Previous partner', disabled: active === 0 },
-              { dir: 1, label: 'Next partner', disabled: active === experts.length - 1 },
-            ].map((b) => (
-              <button
-                key={b.dir}
-                type="button"
-                onClick={() => goTo(active + b.dir)}
-                disabled={b.disabled}
-                aria-label={b.label}
-                aria-controls="experts-track"
-                className="grid size-12 place-items-center rounded-full border border-line-strong bg-white text-navy-800 transition-colors duration-300 active:bg-navy-800 active:text-white disabled:opacity-35"
-              >
-                <Icon name="right" className={b.dir < 0 ? 'rotate-180' : undefined} />
-              </button>
-            ))}
-          </div>
-        </div>
+        <SliderControls labels={experts.map((p) => p.name)} active={active} goTo={goTo} controls="experts-track" noun="partner" />
 
         <Reveal className="mt-12 grid items-center gap-4 border-y border-line-strong py-6 lg:grid-cols-[auto_1fr_auto] lg:gap-8">
           <ul aria-label="More of the StratonHunter team" className="flex">

@@ -29,7 +29,9 @@ export function Clients() {
                     <img
                       src={c.image}
                       alt={i >= row.length ? '' : c.name}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
                       className={cn(logoImg, c.square ? 'max-h-15 max-w-15' : 'max-h-9 max-w-[86%]')}
                     />
                   </li>

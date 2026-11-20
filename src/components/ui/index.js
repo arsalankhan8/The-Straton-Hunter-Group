@@ -11,3 +11,4 @@ export { Section } from './Section';
 export { SectionHeader } from './SectionHeader';
 export { Tags } from './Tags';
 export { Text } from './Text';
+export { SliderControls } from './SliderControls';
