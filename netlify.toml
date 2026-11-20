@@ -1,0 +1,12 @@
+# Netlify build + routing for the Vite/React SPA.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The app uses client-side routing (React Router BrowserRouter). Serve index.html for every path
+# so direct visits / refreshes on /ma-activity, /backed-by-experience, /insights/... don't 404.
+# Real files (JS, CSS, images) still win because Netlify only applies this when no file matches.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
