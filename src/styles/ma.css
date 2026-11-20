@@ -41,7 +41,6 @@
 .surface-dark .ma-kicker { color: var(--ma-lime); }
 .ma-h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 1.4rem + 4.2vw, 5.6rem); line-height: .98; letter-spacing: -.05em; font-weight: 500; color: var(--ma-ink); text-wrap: balance; }
 .surface-dark .ma-h2 { color: white; }
-.ma-display { font-family: var(--font-display); font-size: clamp(3rem, 1.4rem + 6.4vw, 8.4rem); line-height: .93; letter-spacing: -.058em; font-weight: 500; color: white; }
 .ma-statement { font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1.1vw, 2rem); line-height: 1.28; letter-spacing: -.022em; font-weight: 400; color: var(--ma-ink); text-wrap: pretty; }
 .surface-dark .ma-statement { color: #ffffffe0; }
 .ma-note { font-size: .72rem; line-height: 1.5; color: var(--color-ink-3); text-align: center; margin-top: 1rem !important; }
@@ -432,7 +431,6 @@ button.ma-phase-head:hover .ma-phase-title { color: var(--ma-ink); }
 .ma-closing-meta { display: flex; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid #ffffff26; padding-bottom: 1.2rem; margin-bottom: clamp(3rem, 8vw, 7rem); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ma-muted-dark); }
 .ma-closing-meta span:last-child { text-transform: none; letter-spacing: 0; font-family: var(--font-accent); font-style: italic; font-size: .95rem; color: #d9ecc9; }
 .ma-closing-copy { max-width: min(100%, 62rem); }
-.ma-closing-copy .ma-mask-line:nth-child(2) > span { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -.035em; color: var(--ma-lime); }
 .ma-closing-body { display: grid; grid-template-columns: repeat(2, minmax(0, 34ch)); gap: clamp(1.25rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 3rem); }
 .ma-closing-body p { font-size: 1rem; line-height: 1.75; }
 .ma-ready .ma-closing-body { transition: opacity 1s ease .4s, transform 1.1s var(--ease-out-expo) .4s; }
@@ -488,6 +486,16 @@ button.ma-phase-head:hover .ma-phase-title { color: var(--ma-ink); }
   .ma-closing-body { grid-template-columns: minmax(0, 1fr); }
 }
 @keyframes ma-open-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Closing (06) on phones/small tablets: the converging-lines art only reads at desktop size (cropped
+   it sat behind the copy or showed as a lone box), so it's hidden; the CTA goes full width. */
+@media (max-width: 47.99rem) {
+  .ma-closing { min-height: 0; }
+  .ma-closing-art { display: none; }
+  .ma-closing-actions { flex-direction: column; align-items: stretch; gap: 1.25rem; }
+  .ma-cta { justify-content: space-between; width: 100%; }
+  .ma-closing-secondary { align-self: center; }
+}
 
 @media (max-width: 39.99rem) {
   .ma-chapter-head { grid-template-columns: minmax(0, 1fr); gap: .75rem; }

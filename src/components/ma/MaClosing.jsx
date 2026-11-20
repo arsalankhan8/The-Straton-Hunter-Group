@@ -48,10 +48,11 @@ export function MaClosing() {
         </div>
 
         <div ref={copyRef} className={'ma-closing-copy' + (inView ? ' is-in' : '')}>
-          <h2 id="ma-closing-title" className="ma-display">
+          {/* Same section-heading size as chapters 02–05 (.ma-h2), with the site's pale italic accent. */}
+          <h2 id="ma-closing-title" className="ma-h2">
             {maClosing.title.map((line, i) => (
               <span key={line} className="ma-mask-line" style={{ '--i': i }}>
-                <span>{line}</span>
+                <span className={i === 1 ? 'hero-title-accent' : undefined}>{line}</span>
               </span>
             ))}
           </h2>
